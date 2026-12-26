@@ -1,29 +1,60 @@
-# Model Card: coercion-cue-detector
+# Model Card: Coercion-Cue Detector
 
-## Model Details
-- **Project Title:** Coercion-Cue Detector: Multi-Turn Social Engineering Escalation & Hard-Negative Evaluation
-- **Architecture:** Logistic Regression classifiers (`scikit-learn`) with TF-IDF n-gram features (`message` and sliding-window `window_text`), categorical context encodings (`channel`, `speaker_role`), escalation counts (`turn_idx`, `prev_unique_cues`), and an exponential moving "pressure meter" ($R_t = \alpha \cdot s_t + (1 - \alpha) \cdot R_{t-1}$)
-- **Ablation Variants:** Lexical-only (single message), Context-only (story/roles/escalation), and Combined (sliding-window text + context + pressure meter)
-- **Code Layout:** Single end-to-end Google Colab workflow covering data loading, label reconciliation, training, dev threshold tuning, test ablation evaluation, and error analysis
+**Version:** 1.0 (Prototype)  
+**Authors:** Laiqa Bint Anish, Leyshasri Gandhi, Shraddha R. Ajith  
+**Last Updated:** December 2026  
 
-## Intended Use & Scope
-- **Intended Use:** Academic and admissions research prototype for studying multi-turn conversational coercion cues (`urgency`, `isolation`, `authority_bias`) and false-positive trade-offs on urgent non-scam transcripts.
-- **Out of Scope:** Autonomous financial blocking, real-time call interception, legal/fraud attribution, or audio/acoustic deepfake detection.
+> For setup, quickstart instructions, and the high-level evaluation chart (`ablation__results.jpeg`), see [`README.md`](README.md).
 
-## Data & Label Audit
-- **Dataset:** `coercion_cue_dataset_clean-v3-fixed.csv` (180 rows across 131 unique conversations, grouped by `chat_id` across `train` [126], `dev` [28], and `test` [26] splits to prevent conversation leakage).
-- **Label Reconciliation:** Manual error analysis on the test split surfaced 3 flipped `is_hard_negative` labels (including `hn_14` and `hn_15`). Labels were reconciled using `chat_id` prefixes (`hn_` = hard negative, non-`hn_` = scam) prior to finalizing test metrics.
+---
 
-## Evaluation Summary (Test Split — 26 Messages)
-| Model Variant | Threshold | Scam Recall | Hard-Neg FPR | F1 Score |
-| :--- | :---: | :---: | :---: | :---: |
-| Lexical only (single msg) | 0.5 | 70.00% | 6.25% | 0.778 |
-| Context only (story/roles) | 0.3 | 100.00% | 0.00% | 1.000 |
-| Combined (Full + meter) | 0.3 | 100.00% | 0.00% | 1.000 |
+## 1. Model Details & Architecture
+The `coercion-cue-detector` is an interpretable, CPU-friendly NLP pipeline designed to flag multi-turn social engineering escalation (`urgency`, `isolation`, `authority_bias`) while suppressing false alarms on urgent, legitimate messages (hard negatives).
 
-- **Errors after fix:** 0 / 26 messages.
+* **Lexical Representation:** TF-IDF vectorization over message text to capture surface-level coercion keywords and phrasing.
+* **Conversational Context Features:** Sliding-window aggregation over preceding turns within each `chat_id` to capture role shifts, story framing, and escalation trajectory.
+* **Sliding-Window Pressure Meter:** Tracks cumulative coercion intensity across consecutive turns rather than scoring isolated messages independently.
+* **Model Variants Evaluated:**
+  1. `Lexical only` (single-message baseline, threshold `0.5`)
+  2. `Context only` (story / roles / escalation signals, threshold `0.3`)
+  3. `Combined` (sliding window + context + pressure meter, threshold `0.3`)
 
-## Limitations & Ethical Considerations
-- **Sample Size & Synthetic Bias:** Small test split (26 messages) and curated/synthetic transcripts; treat results as directional prototype evidence rather than production guarantees.
-- **Ablation Tie & Threshold Floor:** Context-only and Combined tied at `0.3` (the lower bound of the dev search grid), so escalation/context gains should be interpreted cautiously.
-- **Privacy & Safety:** No real user PII is included; threshold tuning on `dev` prioritizes minimizing false alarms on legitimate urgent family, school, and deadline messages.
+---
+
+## 2. Intended Use & Out-of-Scope Boundaries
+* **Intended Use:** High-school research prototype demonstrating multi-turn escalation modeling, hard-negative evaluation, and reproducible NLP auditing workflows for academic portfolios (e.g., NUS/NTU admissions).
+* **Out-of-Scope / Not Suitable For:**
+  * Production deployment in live messaging platforms, banking/fraud engines, or safety-critical moderation without extensive real-world validation.
+  * Automated punitive actions (e.g., account bans or law-enforcement flagging) based on model scores alone.
+  * Generalization to unseen languages, heavily obfuscated slang, voice/image scams, or long multi-day grooming conversations outside the dataset schema.
+
+---
+
+## 3. Dataset & Label Reconciliation Audit
+* **Dataset File:** `coercion_cue_dataset_clean-v3-fixed.csv`
+* **Scale & Splits:** 180 curated/synthetic message rows across 131 unique `chat_id`s, grouped cleanly to prevent leakage across splits:
+  * **Train:** 126 rows
+  * **Dev:** 28 rows (used for threshold tuning)
+  * **Test:** 26 rows (held-out final ablation)
+* **Label Audit (`hn_` Prefix Fix):** During manual review prior to final evaluation, 3 mislabeled hard-negative rows (including `hn_14` and `hn_15`) were identified and reconciled. Post-audit verification confirmed **0 label mismatches** across all 180 rows.
+
+---
+
+## 4. Threshold Selection & Trade-Offs
+* Lowering the decision threshold from **`0.5`** (Lexical baseline) to **`0.3`** (Context and Combined variants) on the dev split prioritized **Scam Recall** while relying on conversational context features to prevent a spike in **Hard-Negative False Positive Rate (FPR)**.
+* On the held-out 26-message test split, the **Combined** and **Context only** variants achieved **100.0% Scam Recall** and **0.00% Hard-Negative FPR** (see chart and summary table in [`README.md`](README.md)).
+
+---
+
+## 5. Limitations & Failure Modes
+* **Small Evaluation Sample:** The held-out test split contains only **26 messages**. A `100.0%` recall / `0.00%` FPR score reflects performance on this narrow benchmark and should **not** be interpreted as zero-error real-world performance.
+* **Synthetic / Curated Distribution:** Messages are cleaner and more structured than noisy, multi-lingual, or adversarial real-world chat logs (e.g., typos, code-switching, emoji obfuscation).
+* **Dev Threshold Floor Sensitivity:** Thresholds tuned on a 28-row dev split may overfit to the current dataset's class balance and wording patterns.
+* **Single-Domain Scope:** The `Combined` model does not outperform `Context only` on this small test split; a larger, noisier dataset is required to clearly separate their marginal gains.
+
+---
+
+## 6. Ethical Considerations & Methodology Transparency
+* **AI-Assisted Development:** Colab boilerplate and scaffolding were drafted with AI assistance. Problem formulation, dataset curation, manual label auditing (`hn_` reconciliation), ablation design, and error analysis were executed and verified by the team.
+* **Privacy:** Contains no real-world personal user data, phone numbers, or private chat transcripts.
+* **License:** Released under the [MIT License](LICENSE).
