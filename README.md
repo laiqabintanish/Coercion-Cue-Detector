@@ -12,7 +12,7 @@ A reproducible NLP research prototype that detects multi-turn conversational coe
 | `Coercion_cue_detector.ipynb` | Single end-to-end Google Colab notebook (data loading, label audit, training, dev threshold tuning, test ablation, error analysis). |
 | `coercion_cue_dataset_clean-v3-fixed.csv` | Label-audited dataset (180 rows, 131 unique `chat_id`s) grouped across `train` (126), `dev` (28), and `test` (26) splits. |
 | `MODEL_CARD.md` | Full technical specification: architecture, sliding-window pressure meter, label reconciliation audit, limitations, and scope. |
-| `ablation_results.png` | Visualization comparing Scam Recall, F1 Score, and Hard-Negative FPR across model variants on the test split. |
+| `ablation__results.jpeg` | Visualization comparing Scam Recall, F1 Score, and Hard-Negative FPR across model variants on the test split. |
 | `LICENSE` | MIT License. |
 
 ---
@@ -25,7 +25,7 @@ A reproducible NLP research prototype that detects multi-turn conversational coe
 | **Context only** (story / roles / escalation) | 0.3 | 100.00% | 0.00% | 1.000 |
 | **Combined** (sliding window + context + pressure meter) | 0.3 | 100.00% | 0.00% | 1.000 |
 
-![Ablation Results on Held-Out Test Split](ablation_results.png)
+![Ablation Results on Held-Out Test Split](ablation__results.jpeg)
 
 * **Key Takeaway:** Moving beyond single-message keywords to conversational context and escalation signals eliminated false positives on urgent non-scam messages and achieved 0 / 26 errors after label reconciliation.
 * For architecture math, label-audit details (`hn_14` / `hn_15` fix), and prototype limitations (small synthetic test split and dev threshold floor), see **[`MODEL_CARD.md`](MODEL_CARD.md)**.
