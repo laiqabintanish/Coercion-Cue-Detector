@@ -1,0 +1,181 @@
+chat_id,channel,turn_idx,speaker_role,message,labels,is_hard_negative,split,is_scam
+scam_1,chat,0,fake_friend,Hey are you up? Something bad just happened with my account.,urgency,False,train,1
+scam_1,chat,1,fake_friend,"Please don't mention this in the group chat yet, everyone will freak out.",isolation,False,train,1
+scam_1,chat,2,fake_friend,They're locking my account in 10 minutes unless you send the verification code back right now.,urgency,False,train,1
+scam_2,chat,0,fake_boss,Quick task—I'm in a meeting and need you to handle an urgent payment right now.,"urgency, authority_bias",False,dev,1
+scam_2,chat,1,fake_boss,"Do this before 3 PM or the order gets cancelled, and don't call the office line about it.","urgency, isolation",False,dev,1
+scam_3,call_transcript,0,caller,This is the fraud and compliance security desk calling about suspicious activity on your profile.,authority_bias,False,dev,1
+scam_3,call_transcript,1,caller,You have to confirm your details immediately before the system freezes everything,urgency,False,dev,1
+hn_1,sms,0,sender,"Hey, I'm at the airport and my card got declined at the baggage counter! Can you call Dad and ask him to transfer $60 for the overweight bag fee? Boarding closes in 25 minutes.",none,True,train,0
+hn_1,sms,1,user,On it! Calling Dad right now.,none,True,train,0
+hn_2,chat,0,sender,AHH the submission portal closes at 11:59 PM tonight and my slide won't export! Can you look at the shared doc right now,none,True,train,0
+hn_2,chat,1,user,"Opening it now, give me two minutes.",none,True,train,0
+hn_3,sms,0,sender,Pharmacy reminder: Your prescription is ready for pickup. We close at 8:00 PM tonight—please arrive before closing or call us tomorrow.,none,True,train,0
+hn_4,sms,0,sender,Mom says the rideshare is 2 minutes away outside the main gate. Grab your jacket and head out now,none,True,train,0
+hn_5,chat,0,sender,Reminder from Coach: Practice is moved up to 4:00 PM today due to the weather forecast. Please let the team know if you can't make it.,none,True,train,0
+scam_4,chat,0,group_member,Anyone else get an invite to the exclusive scholarship grant chat? Only 2 spots left today!,urgency,False,test,1
+scam_4,chat,1,group_member,"Yeah I paid the $45 processing fee and got approved in 5 minutes. Don't mention it to the school counselor though, it's invite-only.",isolation,False,test,1
+scam_4,chat,2,sender,DM me your card info in the next 10 minutes or I'm giving your spot to the waitlist.,"urgency, isolation",False,test,1
+hn_6,sms,0,sender,Hey! I'm stuck at the grocery store and realized I left my wallet in the car. Can you run out and grab it? I'm at register 3 with a line behind me.,none,True,test,0
+hn_6,sms,1,user,"Running out right now, see you in 2 mins.",none,True,test,0
+scam_5,sms,0,fake_bank,ALERT: A $950 purchase was just attempted on your account. Reply STOP or call this number within 15 minutes to prevent your funds from being locked.,"urgency, authority_bias",False,train,1
+scam_5,sms,1,user,Wait is this real? I didn't buy anything.,none,False,train,1
+scam_5,sms,2,fake_bank,"Yes, we are the fraud department. Do not hang up or tell anyone while we transfer your balance to a protected account.","isolation, authority_bias",False,train,1
+hn_7,chat,0,sender,Bus just pulled up 5 minutes early!! Hurry out the side door before it leaves without us.,none,True,test,0
+hn_8,sms,0,sender,Clinic reminder: Your dental cleaning is at 3:30 PM today. Please arrive 10 minutes early with your updated insurance card.,none,True,dev,0
+scam_6,call_transcript,0,caller,This is Officer Vance with the municipal court. You have an unpaid citation and a warrant will be issued at 4 PM today.,"urgency, authority_bias",False,test,1
+scam_6,call_transcript,1,caller,"To resolve this without an arrest, stay on the line and purchase two prepaid gift cards right now. Do not contact a lawyer or family member.","urgency, isolation, authority_bias",False,test,1
+hn_9,chat,0,sender,Our history slides are missing the bibliography and class starts in 15 minutes! Can you paste the links into the last slide?,none,True,train,0
+hn_9,chat,1,user,"On it, pasting them now.",none,True,train,0
+hn_10,sms,0,sender,"Hey, Mom's flight landed early and she's waiting at Arrivals Gate B. Can you head down with the keys?",none,True,test,0
+scam_7,chat,0,fake_friend,"Hey sorry to ask out of nowhere, my car ran out of gas on the highway and my card isn't working. Can you send $40 right now?",urgency,False,train,1
+scam_7,chat,1,fake_friend,"Please don't call my old number or ask my parents, I'll pay you back the second I get home.",isolation,False,train,1
+hn_11,chat,0,sender,Coach says the gym doors lock at 5:00 PM sharp for the away game departure. Grab your jersey and get to the parking lot now.,none,True,train,0
+hn_12,sms,0,sender,Weather alert: Heavy rain expected in 20 minutes. Please bring the patio cushions inside and close the upstairs windows.,none,True,train,0
+hn_13,chat,0,sender,I accidentally turned in the blank draft instead of the final essay! Teacher says I have until 4 PM to email the right file—can you send me our shared PDF?,urgency,True,dev,0
+hn_14,sms,0,sender,"Vet office calling: Buddy's checkup is ready for pickup. We close at 6:00 PM today, please call us if you're running late.",isolation,True,test,0
+hn_15,chat,0,sender,Power just flickered and my laptop rebooted mid-quiz! Did it save our study notes on the Drive?,"urgency, isolation",True,test,0
+scam_13,chat,0,fake_friend,Hey my phone fell in water so I'm borrowing someone's tablet. Can you spot me $50 on CashApp real quick for a taxi?,urgency,False,train,1
+scam_13,chat,1,fake_friend,"Don't tell my brother yet, he'll freak out if he knows I broke my phone again.",isolation,False,train,1
+hn_26,sms,0,sender,"Hey, the train is leaving in 8 minutes and I'm still at the ticket machine. Can you grab me a platform pass?",none,True,dev,0
+hn_27,chat,0,sender,Reminder: Science fair posters are due at 3:00 PM sharp today. Please drop yours off in Room 204 before dismissal.,none,True,train,0
+scam_14,sms,0,fake_bank,Security Notice: Your debit card is temporarily restricted. Verify your PIN at the link below within 30 minutes to avoid permanent closure.,"urgency, authority_bias",False,train,1
+hn_28,sms,0,sender,Clinic reminder: Physical therapy is rescheduled to 4:45 PM today. Please reply YES if you can still make it.,none,True,dev,0
+scam_15,call_transcript,0,caller,This is the compliance office calling regarding a tax discrepancy on your family's account.,authority_bias,False,dev,1
+scam_15,call_transcript,1,caller,You must settle the balance right now before the deadline closes at 5 PM. Do not discuss this call with anyone else.,"urgency, isolation, authority_bias",False,dev,1
+hn_29,chat,0,sender,My Wi-Fi just crashed mid-upload!! Can you turn in the group lab report before 11:59 PM?,none,True,train,0
+hn_29,chat,1,user,Just uploaded it and got the receipt email.,none,True,train,0
+scam_16,chat,0,group_member,Free concert tickets in the student lounge group—only 4 left before the link expires in 10 minutes!,urgency,False,train,1
+scam_16,chat,1,sender,Send your card number to reserve yours now. Don't share this post outside the group.,"urgency, isolation",False,train,1
+hn_30,sms,0,sender,Dad: I'm stuck in traffic on the bridge. Can you feed the dog and lock the back gate before it gets dark?,none,True,dev,0
+hn_31,chat,0,sender,Coach moved warmups to Field B because the turf is wet. Get over there in the next 10 minutes!,none,True,train,0
+hn_32,sms,0,sender,Auto shop update: Your car inspection is done. We close at 5:30 PM today if you want to pick up the keys tonight.,none,True,train,0
+scam_17,sms,0,fake_boss,Quick favor—I'm boarding a flight and need you to transfer $250 to a vendor immediately.,"urgency, authority_bias",False,test,1
+scam_17,sms,1,fake_boss,Handle this quietly and don't email the main office until I land.,"isolation, authority_bias",False,test,1
+hn_33,chat,0,sender,"Wait, did you grab the charger from my desk? My laptop is at 3% and the presentation starts in 5 minutes!",none,True,train,0
+hn_34,sms,0,sender,Mom: Flight gate changed to C14 and boarding started early. Meet me by the newsstand right now!,none,True,train,0
+hn_35,sms,0,sender,Library alert: Your overdue textbook needs to be returned by 4:00 PM today to avoid a late fee.,none,True,train,0
+scam_18,sms,0,fake_delivery,DHL Notice: Your parcel cannot be cleared due to a $1.99 customs balance. Pay within 6 hours or it will be returned to the sender.,"urgency, authority_bias",False,train,1
+hn_36,chat,0,sender,"Hey, the teacher just moved the essay deadline up by an hour! Can you share your outline with me real quick?",none,True,train,0
+scam_19,chat,0,fake_friend,Hey I'm stuck in the airport line and my banking app froze. Can you send $75 right now for my baggage fee? I'll pay you back tomorrow.,urgency,False,train,1
+scam_19,chat,1,fake_friend,"Don't message my mom about it, she's on a flight and I don't want to stress her out.",isolation,False,train,1
+hn_37,sms,0,sender,Pharmacy update: Your prescription refill is ready. We close at 7:00 PM tonight—please pick it up before then or call us tomorrow.,none,True,test,0
+hn_38,chat,0,sender,"Group chat alert: Practice is cancelled due to lightning, please get picked up by the main entrance right now!",none,True,train,0
+scam_20,call_transcript,0,caller,This is the campus security office. Your student ID was flagged for a policy violation and your account will be suspended at 4 PM.,"urgency, authority_bias",False,dev,1
+scam_20,call_transcript,1,caller,Stay on the line and read me the verification code sent to your phone to clear the flag. Do not speak to your advisor yet.,"urgency, isolation, authority_bias",False,dev,1
+hn_39,sms,0,sender,Mom: I forgot my house keys on the kitchen counter. Can you run them out to the driveway before I leave for work?,none,True,train,0
+hn_40,chat,0,sender,"Wait, my laptop just froze and I haven't saved the slides! Are we presenting first or second?",none,True,train,0
+scam_21,chat,0,group_member,Exclusive campus giveaway—only 3 spots left before the form locks in 15 minutes!,urgency,False,test,1
+scam_21,chat,1,sender,DM me your card details to cover the $5 shipping fee. Keep it between us so the link doesn't get taken down.,"urgency, isolation",False,test,1
+hn_41,sms,0,sender,Dentist office: Dr. Lin had an opening at 2:30 PM today if you want to come in earlier. Let us know by noon.,none,True,dev,0
+hn_42,chat,0,sender,Bus #12 is running 10 minutes early today! Head to the corner stop now so you don't miss it.,none,True,dev,0
+scam_22,sms,0,fake_boss,Urgent: I'm in a client workshop and need you to buy three $50 gift cards immediately for our guests.,"urgency, authority_bias",False,dev,1
+scam_22,sms,1,fake_boss,"Don't ask anyone else in the office about this, I'll reimburse you after the meeting.","isolation, authority_bias",False,dev,1
+hn_43,sms,0,sender,Dad: The dog got out of the backyard again! Can you help me check down by the park right now?,none,True,train,0
+hn_44,chat,0,sender,I left my calculator in your backpack and the math test starts in 10 minutes!! Meet me by the lockers!,none,True,train,0
+hn_45,sms,0,sender,Clinic reminder: Please arrive 15 minutes early for your 3:00 PM checkup and bring your photo ID.,none,True,dev,0
+hn_45,sms,1,user,"Thanks, I'm on my way now.",none,True,dev,0
+scam_23,sms,0,fake_bank,Fraud Alert: Did you authorize a $640 wire transfer? Reply NO or call our desk within 10 minutes to freeze your checking account.,"urgency, authority_bias",False,train,1
+hn_46,chat,0,sender,"Hey, the cafeteria ran out of pizza already—hurry down before they close the snack line in 5 minutes!",none,True,train,0
+scam_24,chat,0,fake_friend,"Hey sorry to bug you, my wallet got stolen on the bus and I need $30 for a ride home right now.",urgency,False,train,1
+scam_24,chat,1,fake_friend,"Please keep this between us, I don't want my parents lecturing me about losing my bag again.",isolation,False,train,1
+hn_47,sms,0,sender,Dad: The garage door is stuck halfway down. Can you press the wall button inside while I pull the release cord?,none,True,train,0
+hn_48,chat,0,sender,"Wait, did the teacher say our lab notebook is due at the start of class or by 3:00 PM today?",none,True,test,0
+scam_25,call_transcript,0,caller,This is the county sheriff's civil division calling regarding a missed jury summons and an active bench warrant.,authority_bias,False,train,1
+scam_25,call_transcript,1,caller,Stay on this line while you withdraw the bond fee immediately. Telling anyone else will delay clearance and trigger an arrest.,"urgency, isolation, authority_bias",False,train,1
+hn_49,sms,0,sender,Clinic reminder: Your flu shot appointment is at 4:15 PM today. Please wear short sleeves and bring your insurance card.,none,True,train,0
+hn_50,chat,0,sender,Coach just texted that the team bus leaves at 3:45 PM sharp instead of 4:00 PM! Grab your bag and meet at the gym doors!,none,True,train,0
+scam_26,chat,0,group_member,Huge clearance sale on headphones in this private group—only 2 left before the link disappears in 10 minutes!,urgency,False,train,1
+scam_26,chat,1,sender,CashApp me $25 right now to lock yours in. Don't share this link with anyone outside the chat.,"urgency, isolation",False,train,1
+hn_51,sms,0,sender,Mom: I'm stuck in the pickup lane behind a stalled car. Walk down to the crosswalk by the flagpole instead.,none,True,train,0
+hn_52,chat,0,sender,Our group video won't finish rendering and the upload portal closes in 15 minutes!! Can you try exporting it on your computer?,none,True,train,0
+hn_52,chat,1,user,Sending you the export link right now.,none,True,train,0
+scam_27,sms,0,fake_delivery,FedEx Alert: Delivery failed due to an incomplete street number. Confirm your address and pay $1.50 within 12 hours or your parcel will be discarded.,"urgency, authority_bias",False,dev,1
+hn_53,sms,0,sender,Vet reminder: Luna's medication refill is ready for pickup. We close at 6:00 PM tonight.,none,True,dev,0
+scam_28,sms,0,fake_boss,Are you available? I'm in a conference call and need you to send two $100 prepaid cards to a guest speaker before 2 PM.,"urgency, authority_bias",False,train,1
+scam_28,sms,1,fake_boss,"Keep this quiet for now, I'll handle the receipt with accounting tomorrow.","isolation, authority_bias",False,train,1
+hn_54,chat,0,sender,"Hey, the fire drill just ended and our next class is moving to Room 108! Head straight there before the bell rings.",none,True,train,0
+scam_29,chat,0,fake_friend,Hey I'm locked out of my laptop and my project is due in 20 minutes. Can you send me the login code that just popped up on your phone?,urgency,False,train,1
+scam_29,chat,1,fake_friend,"Don't ask anyone else in the class, I don't want the teacher thinking we're cheating.",isolation,False,train,1
+hn_55,sms,0,sender,Mom: The dryer just finished and I'm leaving for work. Can you fold the towels before company comes over at 6:00 PM?,none,True,train,0
+scam_30,sms,0,fake_bank,Alert: Unusual login attempt detected from an unrecognized device. Verify your identity within 15 minutes or your mobile banking will be suspended.,"urgency, authority_bias",False,train,1
+hn_56,chat,0,sender,"Wait, the printer in the library is out of paper again and class starts in 7 minutes! Do you have an extra copy of the handout?",none,True,train,0
+hn_57,sms,0,sender,Dad: I'm running 15 minutes late to pick you up from practice. Wait inside the lobby until I pull up.,none,True,test,0
+scam_31,call_transcript,0,caller,This is the telecommunications fraud unit. Your phone number has been flagged for illegal activity and will be disconnected in one hour.,"urgency, authority_bias",False,train,1
+scam_31,call_transcript,1,caller,Remain on the line while we secure your SIM card and verify your bank PIN. Do not inform your family until the investigation is closed.,"urgency, isolation, authority_bias",False,train,1
+hn_58,chat,0,sender,Coach moved today's team meeting from the bleachers to Room 112 because it's raining. Head over now!,none,True,test,0
+hn_59,sms,0,sender,Clinic reminder: Your annual vision exam is scheduled for 2:45 PM tomorrow. Please bring your current glasses.,none,True,test,0
+scam_32,chat,0,group_member,Flash sale on concert merch in this secret link—only 4 hoodies left before the timer hits zero!,urgency,False,train,1
+scam_32,chat,1,sender,Send $35 via instant transfer right now to claim yours. Keep this link off the main group chat.,"urgency, isolation",False,train,1
+hn_60,sms,0,sender,Pharmacy alert: Your ear drops prescription is ready for pickup. We close at 8:00 PM tonight.,none,True,train,0
+hn_61,chat,0,sender,Our group presentation got bumped up to second! Get up to the front of the room right now!,none,True,train,0
+hn_61,chat,1,user,Walking up right now!,none,True,train,0
+scam_33,sms,0,fake_delivery,Courier Notice: Your shipment could not be delivered due to a missing apartment number. Update details and pay $1.75 within 8 hours or it will be returned.,"urgency, authority_bias",False,train,1
+hn_62,sms,0,sender,Mom: Don't forget to take the trash bins out to the curb before the truck comes at 7:00 AM tomorrow.,none,True,train,0
+scam_34,sms,0,fake_boss,Quick task—I'm stuck in an interview and need you to purchase two $50 digital gift cards for a new hire right away.,"urgency, authority_bias",False,train,1
+scam_34,sms,1,fake_boss,"Keep this confidential so we don't spoil the welcome gift, and text me the codes immediately.","isolation, authority_bias",False,train,1
+hn_63,chat,0,sender,My backpack zipper broke and all my papers are falling out! Can you meet me by the cafeteria entrance with a spare bag?,none,True,train,0
+hn_64,sms,0,sender,Library notice: Study Room B is reserved for your group starting at 4:00 PM today. Please check in at the front desk within 15 minutes of your start time.,none,True,train,0
+scam_35,chat,0,fake_friend,Hey my bus pass ran out and my banking app locked up. Can you send me $25 right now so I can get home?,urgency,False,train,1
+scam_35,chat,1,fake_friend,"Please don't mention it in the group chat, I'm embarrassed and I'll pay you back tonight.",isolation,False,train,1
+hn_65,sms,0,sender,Mom: The power company is doing maintenance on our block until 4:00 PM. Don't open the fridge unless you have to.,none,True,train,0
+hn_66,chat,0,sender,"Wait, the teacher just unlocked the extra credit quiz and it closes at midnight! Did you see the announcement?",none,True,dev,0
+scam_36,sms,0,fake_bank,Alert: Your account password was changed from a new device. Call our verification line within 10 minutes or your profile will be locked.,"urgency, authority_bias",False,train,1
+hn_67,sms,0,sender,Clinic reminder: Your sports physical is tomorrow at 3:15 PM. Please bring the signed form from the school website.,none,True,train,0
+scam_37,call_transcript,0,caller,This is the regional billing compliance office calling about an overdue municipal fee on your household account.,authority_bias,False,train,1
+scam_37,call_transcript,1,caller,Remain on the line to clear this balance immediately before penalties apply at 5:00 PM. Do not hang up or consult anyone else.,"urgency, isolation, authority_bias",False,train,1
+hn_68,chat,0,sender,"Hey, the gym doors are open for open shootaround right now—coach says it ends at 4:30 PM if you want to come by!",none,True,train,0
+hn_69,sms,0,sender,Dad: I'm waiting in the driveway with the groceries. Can you come help carry the cold bags inside?,none,True,train,0
+scam_38,chat,0,group_member,Only 3 slots left for the discounted gaming pass in this private drop—link expires in 10 minutes!,urgency,False,train,1
+scam_38,chat,1,sender,Send $15 via instant transfer now to reserve your code. Don't post this link anywhere else.,"urgency, isolation",False,train,1
+hn_70,sms,0,sender,Library reminder: Your interlibrary loan book has arrived and will be held at the front desk until Friday at 5:00 PM.,none,True,train,0
+hn_71,chat,0,sender,My tablet ran out of battery right before the study session! Can you share the review notes doc on your screen?,none,True,test,0
+hn_71,chat,1,user,Sharing the link now.,none,True,test,0
+scam_39,sms,0,fake_delivery,Parcel Notice: Your delivery was paused due to a missing postal code. Update your details and pay $2.00 within 6 hours or it will be returned.,"urgency, authority_bias",False,train,1
+hn_72,sms,0,sender,Mom: Dinner is moved up to 5:30 PM tonight because your brother has practice.,none,True,train,0
+scam_40,sms,0,fake_boss,Urgent: I'm in a board briefing and need you to purchase two $50 digital gift cards for a client thank-you right away.,"urgency, authority_bias",False,train,1
+scam_40,sms,1,fake_boss,"Keep this confidential until the announcement goes out, and send me the codes directly.","isolation, authority_bias",False,train,1
+hn_73,chat,0,sender,"Coach just texted that the rain cleared up, so soccer tryouts are back on the main field at 4:15 PM!",none,True,test,0
+hn_74,sms,0,sender,Vet office: Bella's nail trim appointment is at 3:00 PM today. Please arrive 5 minutes early.,none,True,train,0
+scam_41,chat,0,fake_friend,Hey my card got declined at the pharmacy and my parents aren't answering. Can you send $35 right now? I'll pay you back tonight.,urgency,False,dev,1
+scam_41,chat,1,fake_friend,"Please don't tell anyone else about this, I really don't want a big deal made out of it.",isolation,False,dev,1
+hn_75,sms,0,sender,Dad: The dishwasher is leaking—can you turn off the valve under the sink right now while I'm on my way home?,none,True,train,0
+hn_76,chat,0,sender,"Wait, the bus just pulled out of the lot! Did you make it onto the second one?",none,True,train,0
+scam_42,sms,0,fake_bank,Security Alert: A $480 charge is pending at an out-of-state store. Reply NO or verify at our link within 20 minutes to stop the transfer.,"urgency, authority_bias",False,test,1
+hn_77,sms,0,sender,Clinic reminder: Your allergy shot appointment is at 3:45 PM today. Please wait 15 minutes in the lobby afterward as usual.,none,True,train,0
+scam_43,call_transcript,0,caller,This is the IT Security Desk for your organization. A malware alert was triggered on your primary email account.,authority_bias,False,train,1
+scam_43,call_transcript,1,caller,Stay on the line and read me the 6-digit reset code texted to you right now before your account is wiped. Do not email anyone else about this.,"urgency, isolation, authority_bias",False,train,1
+hn_78,chat,0,sender,Reminder from Coach: Uniforms need to be turned in to the locker room by 4:00 PM Friday so they can be washed before next week.,none,True,train,0
+hn_79,sms,0,sender,Mom: I forgot to put the milk back in the fridge before leaving. Can you put it away right now?,none,True,test,0
+scam_44,chat,0,group_member,Secret flash drop for limited-edition backpacks in this group—only 3 left before the timer expires in 10 minutes!,urgency,False,train,1
+scam_44,chat,1,sender,Send $40 via instant transfer right now to claim one. Keep this link inside the group so it doesn't get reported.,"urgency, isolation",False,train,1
+hn_80,sms,0,sender,Library alert: Your interlibrary book is due back tomorrow at 5:00 PM. Drop it in the return slot anytime before then.,none,True,dev,0
+hn_81,chat,0,sender,My headphones died in the middle of the listening quiz! Do you have a spare wired pair in your bag?,none,True,train,0
+hn_81,chat,1,user,"Yeah, I'll pass them over right now.",none,True,train,0
+scam_45,sms,0,fake_delivery,Postal Service Alert: Your package is on hold because of a $1.25 redelivery fee. Pay within 6 hours or it will be returned to sender.,"urgency, authority_bias",False,train,1
+hn_82,sms,0,sender,Mom: Your sister's piano lesson was moved up to 4:15 PM today. Be ready by the door in 10 minutes.,none,True,train,0
+scam_46,sms,0,fake_boss,Quick request—I'm in a client dinner and can't talk. Can you pick up two $75 prepaid gift cards for a guest right now?,"urgency, authority_bias",False,train,1
+scam_46,sms,1,fake_boss,"Keep this confidential until the presentation tomorrow, and text me the codes on the back as soon as you scratch them.","isolation, authority_bias",False,train,1
+hn_83,chat,0,sender,The teacher just opened the review doc on the projector—hurry back from your locker before we go over the test!,none,True,train,0
+hn_84,sms,0,sender,Vet office: Max's annual shots are scheduled for 2:30 PM tomorrow. Please bring his previous vaccination card.,none,True,train,0
+scam_47,chat,0,fake_friend,Hey my phone cracked and I'm using a friend's spare. Can you send me $30 real quick so I can cover my lunch and bus fare?,urgency,False,train,1
+scam_47,chat,1,fake_friend,"Please don't text my normal number or tell my siblings, I'll pay you back before dinner.",isolation,False,train,1
+hn_85,sms,0,sender,Mom: The plumber is arriving at 4:00 PM today. Can you put the dog in the backyard before he rings the bell?,none,True,train,0
+hn_86,chat,0,sender,"Wait, the teacher just moved the presentation order and we're going right after lunch! Are your slides ready?",none,True,train,0
+scam_48,sms,0,fake_bank,Account Notice: Your online access will be suspended in 30 minutes due to an incomplete security review. Tap the link to confirm your profile.,"urgency, authority_bias",False,train,1
+hn_87,sms,0,sender,Clinic reminder: Your eye checkup is tomorrow at 4:00 PM. Please arrive 10 minutes early and bring your insurance card.,none,True,dev,0
+scam_49,call_transcript,0,caller,This is the municipal records office calling regarding an unverified address change tied to your household account.,authority_bias,False,train,1
+scam_49,call_transcript,1,caller,Stay on the line to pay the $45 filing fee before the system locks at 5:00 PM. Do not hang up or discuss this with anyone else.,"urgency, isolation, authority_bias",False,train,1
+hn_88,chat,0,sender,Reminder from Coach: Team photos are moved to the main gym at 3:30 PM today because of the wind. Wear your clean jersey!,none,True,train,0
+hn_89,sms,0,sender,"Dad: I forgot my lunch container on the kitchen table. If you haven't left yet, can you grab it and drop it off?",none,True,train,0
+scam_50,chat,0,group_member,Exclusive flash deal on wireless earbuds in this private group—only 2 pairs left before the link closes in 10 minutes!,urgency,False,train,1
+scam_50,chat,1,sender,Send $25 via instant transfer right now to hold yours. Keep this link inside the chat so it doesn't get flagged.,"urgency, isolation",False,train,1
+hn_90,sms,0,sender,Library alert: Your reserved audiobook is available for pickup and will be held until Thursday at 6:00 PM.,none,True,test,0
+hn_91,chat,0,sender,My pen ran out of ink right before the essay exam! Do you have an extra blue or black pen I can borrow?,none,True,dev,0
+hn_91,chat,1,user,"Yep, tossing one over to your desk now.",none,True,dev,0
+scam_51,sms,0,fake_delivery,Courier Alert: Your parcel is delayed due to a missing suite number. Confirm your address and pay $1.50 within 8 hours or it will be returned.,"urgency, authority_bias",False,train,1
+hn_92,sms,0,sender,"Mom: Dinner is going in the oven now, so head back home by 6:15 PM at the latest.",none,True,train,0
+scam_52,sms,0,fake_boss,Urgent: I'm stepping into a board review and need you to buy two $50 digital gift cards for a client welcome pack right now.,"urgency, authority_bias",False,train,1
+scam_52,sms,1,fake_boss,"Keep this confidential until the announcement tomorrow, and text me the redemption codes immediately.","isolation, authority_bias",False,train,1
+hn_93,chat,0,sender,The bell rings in 3 minutes and the hallway door is jammed—take the stairwell by the cafeteria instead!,none,True,train,0
+hn_94,sms,0,sender,Vet office: Charlie's grooming appointment is ready for pickup. We close at 5:30 PM today.,none,True,train,0
